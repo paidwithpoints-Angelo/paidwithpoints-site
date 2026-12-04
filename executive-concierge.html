@@ -20,6 +20,8 @@
     .nav-logo { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
     .nav-logo em { font-style: italic; color: var(--gold); }
     .nav-right { display: flex; align-items: center; gap: 36px; }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .nav-back { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-size: 18px; line-height: 1; flex: none; }
     .nav-link { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: .02em; transition: color .15s; }
     .nav-link:hover { color: var(--ink); }
     .nav-cta { font-size: 13px; font-weight: 600; color: var(--navy); background: transparent; border: 1.5px solid var(--navy); padding: 9px 20px; border-radius: 4px; text-decoration: none; transition: all .18s; white-space: nowrap; }
@@ -192,7 +194,10 @@
 
 <nav>
   <div class="nav-wrap">
-    <a href="/" class="nav-logo">Paid<em>With</em>Points</a>
+    <div class="nav-left"><a href="/" class="nav-back" id="navBack" aria-label="Back">←</a><a href="/" class="nav-logo">Paid<em>With</em>Points</a></div>
+    <script>(function(){var b=document.getElementById('navBack'),q=new URLSearchParams(location.search),kit='https://wingman.paidwithpoints.com/concierge';
+      if(q.get('from')==='kit'){b.href=kit;b.setAttribute('aria-label','Back to the kit');}
+      b.addEventListener('click',function(e){if(history.length>1&&document.referrer){e.preventDefault();history.back();}});})();</script>
     <div class="nav-right">
       <a href="/#how" class="nav-link">How It Works</a>
       <a href="/#trips" class="nav-link">Real Trips</a>
